@@ -1,0 +1,74 @@
+---
+import { CATEGORIES } from '@/data/tools';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-[var(--color-border-hairline)] bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <a href="/" class="inline-flex items-center gap-2.5 text-gray-950">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 7.5C5 6.11929 6.11929 5 7.5 5H16.5C17.8807 5 19 6.11929 19 7.5V9.5H5V7.5Z"
+                fill="#DCFCE7"
+              />
+              <rect x="5" y="11.5" width="14" height="7.5" rx="2.5" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="text-base font-bold tracking-tight">ToolNest</span>
+        </a>
+        <p class="mt-3 max-w-md text-sm leading-relaxed text-gray-600">
+          Free tools. No unnecessary complexity. Built to process images, creator assets, and PDFs directly inside your browser without accounts or hidden uploads.
+        </p>
+        <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">
+          <span class="h-2 w-2 rounded-full bg-brand-600" aria-hidden="true"></span>
+          Client-side browser processing
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Categories</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {CATEGORIES.map((category) => (
+            <li>
+              <a href={category.href} class="text-gray-600 transition-colors hover:text-brand-700">
+                {category.name} — {category.badgeText}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="/formfit/photo-compressor" class="font-medium text-brand-700 hover:underline">
+              Photo Compressor (Live)
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold tracking-wider text-gray-500 uppercase">Platform</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href="/about" class="text-gray-600 transition-colors hover:text-brand-700">About</a>
+          </li>
+          <li>
+            <a href="/contact" class="text-gray-600 transition-colors hover:text-brand-700">Contact</a>
+          </li>
+          <li>
+            <a href="/privacy" class="text-gray-600 transition-colors hover:text-brand-700">Privacy Policy</a>
+          </li>
+          <li>
+            <a href="/terms" class="text-gray-600 transition-colors hover:text-brand-700">Terms</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--color-border-hairline)] pt-6 text-xs text-gray-500 sm:flex-row sm:items-center">
+      <p>© {currentYear} ToolNest. All browser tools run locally on your device.</p>
+      <p>Zero accounts · Zero watermarks · Fast static delivery</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { JpgToPdfTool } from '@/components/tools/pdfpocket/JpgToPdfTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('jpg-to-pdf');
+if (!tool) {
+  throw new Error('Missing jpg-to-pdf tool definition.');
+}
+---
+
+<ToolLayout tool={tool}>
+  <JpgToPdfTool client:load />
+</ToolLayout>

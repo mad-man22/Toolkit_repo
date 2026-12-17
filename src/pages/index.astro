@@ -1,0 +1,166 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { HeroSearch } from '@/components/home/HeroSearch';
+import { HeroWorkbenchPreview } from '@/components/home/HeroWorkbenchPreview';
+import { ToolDirectoryExplorer } from '@/components/home/ToolDirectoryExplorer';
+import CategoryShowcase from '@/components/home/CategoryShowcase.astro';
+import ToolGridSection from '@/components/home/ToolGridSection.astro';
+import PrivacyBanner from '@/components/home/PrivacyBanner.astro';
+import {
+  CATEGORIES,
+  TOOLS,
+  getLiveToolCount,
+  getPopularTools,
+  getRecentlyAddedTools,
+} from '@/data/tools';
+import { buildWebSiteSchema } from '@/lib/seo/structuredData';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolnest.pages.dev';
+const popularTools = getPopularTools().slice(0, 8);
+const recentTools = getRecentlyAddedTools().slice(0, 4);
+const liveCount = getLiveToolCount();
+---
+
+<BaseLayout
+  title="ToolNest — Free tools. No unnecessary complexity."
+  description="Fast, private, mobile-friendly browser tools for images, social media creators, and PDFs. Compress photos, edit PDFs, and frame creator assets locally with no sign-up."
+  canonicalPath="/"
+  schemas={[buildWebSiteSchema(siteOrigin)]}
+>
+  <!-- Split Interactive Hero Workbench -->
+  <section class="bg-workbench-grid border-b border-[var(--color-border-hairline)] bg-white/75">
+    <div class="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-18">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="text-center lg:col-span-7 lg:text-left">
+          <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1 text-xs font-bold text-brand-700 shadow-2xs">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-600 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-600"></span>
+            </span>
+            <span>{liveCount} Live Browser Tools · Zero Sign-Up · 100% Free</span>
+          </div>
+
+          <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-gray-950 sm:text-5xl lg:text-[3.6rem] lg:leading-[1.06]">
+            Free tools.{' '}
+            <span class="bg-gradient-to-r from-brand-700 via-brand-600 to-emerald-600 bg-clip-text text-transparent">
+              No unnecessary complexity.
+            </span>
+          </h1>
+
+          <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg lg:mx-0">
+            <strong class="text-gray-950">FormFit</strong>,{' '}
+            <strong class="text-gray-950">CreatorKit</strong>, and{' '}
+            <strong class="text-gray-950">PDFPocket</strong> united in one studio—processing photos, creator graphics, and private PDFs right inside your browser.
+          </p>
+
+          <div class="mt-7">
+            <HeroSearch client:load tools={TOOLS} categories={CATEGORIES} align="left" />
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-3 border-t border-gray-200/80 pt-6 text-left">
+            <div class="rounded-2xl border border-[var(--color-border-hairline)] bg-white/90 px-3.5 py-3 shadow-2xs">
+              <p class="font-mono text-lg font-extrabold text-brand-700 sm:text-xl">{liveCount}</p>
+              <p class="text-[11px] font-semibold text-gray-600 sm:text-xs">Live browser tools</p>
+            </div>
+            <div class="rounded-2xl border border-[var(--color-border-hairline)] bg-white/90 px-3.5 py-3 shadow-2xs">
+              <p class="font-mono text-lg font-extrabold text-gray-950 sm:text-xl">0 B</p>
+              <p class="text-[11px] font-semibold text-gray-600 sm:text-xs">Uploaded to servers</p>
+            </div>
+            <div class="rounded-2xl border border-[var(--color-border-hairline)] bg-white/90 px-3.5 py-3 shadow-2xs">
+              <p class="font-mono text-lg font-extrabold text-gray-950 sm:text-xl">100%</p>
+              <p class="text-[11px] font-semibold text-gray-600 sm:text-xs">Watermark-free</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <HeroWorkbenchPreview client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Visual Local Workflow Strip -->
+  <section aria-label="How ToolNest processes files" class="border-b border-[var(--color-border-hairline)] bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="flex items-center gap-3.5 rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] px-4 py-3.5">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 font-mono text-xs font-extrabold text-white">
+            01
+          </span>
+          <div>
+            <p class="text-sm font-bold text-gray-950">Drop your files</p>
+            <p class="text-xs text-gray-600">Drag-and-drop images or PDFs directly in browser.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] px-4 py-3.5">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 font-mono text-xs font-extrabold text-white">
+            02
+          </span>
+          <div>
+            <p class="text-sm font-bold text-gray-950">Processed on-device</p>
+            <p class="text-xs text-gray-600">Canvas API, pdf-lib &amp; PDF.js run zero-upload tasks.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5 rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] px-4 py-3.5">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 font-mono text-xs font-extrabold text-white">
+            03
+          </span>
+          <div>
+            <p class="text-sm font-bold text-gray-950">Inspect &amp; download</p>
+            <p class="text-xs text-gray-600">Check exact KB, dimensions, and previews first.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Filterable Tool Directory -->
+  <section aria-labelledby="directory-heading" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold tracking-wider text-brand-700 uppercase">Instant Workbench</p>
+        <h2 id="directory-heading" class="mt-1.5 text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl">
+          Jump straight into any tool
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-gray-600">
+        Filter by suite below or click any live card to launch the browser tool immediately.
+      </p>
+    </div>
+
+    <div class="mt-7">
+      <ToolDirectoryExplorer client:load tools={TOOLS} categories={CATEGORIES} />
+    </div>
+  </section>
+
+  <!-- Illustrated Suite Showcase -->
+  <div class="border-t border-[var(--color-border-hairline)] bg-white">
+    <CategoryShowcase />
+  </div>
+
+  <!-- Popular Tools -->
+  <div class="border-t border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)]">
+    <ToolGridSection
+      id="popular-tools-heading"
+      eyebrow="Most Requested"
+      title="Popular tools"
+      subtitle="High-frequency workflows across photo compression, social sizing, and everyday PDF edits."
+      tools={popularTools}
+    />
+  </div>
+
+  <!-- Recently Added Tools -->
+  <div class="border-t border-[var(--color-border-hairline)] bg-white">
+    <ToolGridSection
+      id="recent-tools-heading"
+      eyebrow="Latest Additions"
+      title="Recently added tools"
+      subtitle="Newly shipped PDFPocket and CreatorKit tools—built client-side with zero uploads."
+      tools={recentTools}
+    />
+  </div>
+
+  <!-- Privacy Spotlight -->
+  <PrivacyBanner />
+</BaseLayout>

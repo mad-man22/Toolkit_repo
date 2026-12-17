@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Terms of Use — ToolNest"
+  description="Terms and conditions for using ToolNest free browser-based tools."
+  canonicalPath="/terms"
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms' }]} />
+
+    <h1 class="text-3xl font-extrabold tracking-tight text-gray-950 sm:text-4xl">
+      Terms of Use
+    </h1>
+    <p class="mt-2 text-sm text-gray-500">Last updated: December 18, 2026</p>
+
+    <div class="mt-8 space-y-6 rounded-3xl border border-[var(--color-border-hairline)] bg-white p-6 text-sm leading-relaxed text-gray-700 sm:p-8 sm:text-base">
+      <section>
+        <h2 class="text-lg font-bold text-gray-950">1. Free utility access</h2>
+        <p class="mt-2">
+          ToolNest provides free browser-based image, creator, and document utilities on an "as-is" and "as-available" basis without warranties of uninterrupted availability.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-gray-950">2. Your content and verification</h2>
+        <p class="mt-2">
+          You retain full ownership and responsibility for all files you process in your browser. Always inspect downloaded outputs (dimensions, visual clarity, and file size) before submitting them to official portals or publishing platforms.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-gray-950">3. Acceptable use</h2>
+        <p class="mt-2">
+          You agree not to abuse, scrape aggressively, or interfere with the static hosting infrastructure delivering ToolNest.
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

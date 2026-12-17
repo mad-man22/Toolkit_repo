@@ -1,0 +1,8 @@
+---
+import CategoryLayout from '@/layouts/CategoryLayout.astro';
+import { getCategoryBySlug } from '@/data/tools';
+
+const category = getCategoryBySlug('creatorkit');
+---
+
+<CategoryLayout category={category} />

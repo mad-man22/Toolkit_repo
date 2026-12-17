@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — ToolNest"
+  description="How ToolNest handles files locally in your browser without uploading your personal images or documents."
+  canonicalPath="/privacy"
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
+
+    <h1 class="text-3xl font-extrabold tracking-tight text-gray-950 sm:text-4xl">
+      Privacy Policy
+    </h1>
+    <p class="mt-2 text-sm text-gray-500">Last updated: December 18, 2026</p>
+
+    <div class="mt-8 space-y-6 rounded-3xl border border-[var(--color-border-hairline)] bg-white p-6 text-sm leading-relaxed text-gray-700 sm:p-8 sm:text-base">
+      <section>
+        <h2 class="text-lg font-bold text-gray-950">1. Client-side file processing</h2>
+        <p class="mt-2">
+          ToolNest tools—including FormFit Photo Compressor—decode, resize, and re-encode files inside your own browser using client-side Web APIs. Your files are not uploaded to, stored on, or inspected by ToolNest servers.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-gray-950">2. No accounts or personal profiles</h2>
+        <p class="mt-2">
+          ToolNest does not require registration, login credentials, or personal contact details to use any live tool.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-gray-950">3. Static hosting &amp; standard request logs</h2>
+        <p class="mt-2">
+          When hosted on edge infrastructure such as Cloudflare Pages, standard HTTP request metadata (such as IP address, user-agent, and requested page URL) may be temporarily processed by the CDN for security, DDoS protection, and delivery reliability. File contents selected inside client-side tools are never transmitted in those requests.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-gray-950">4. Future features &amp; transparency</h2>
+        <p class="mt-2">
+          If any future optional tool ever requires server-side processing, it will be clearly labeled before you select a file, and this policy will be updated accordingly.
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

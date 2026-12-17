@@ -1,0 +1,107 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import ToolCard from '@/components/shared/ToolCard.astro';
+import { CATEGORIES, getToolsByCategory } from '@/data/tools';
+import { buildBreadcrumbSchema } from '@/lib/seo/structuredData';
+import type { CategoryDefinition } from '@/types/tools';
+
+export interface Props {
+  category: CategoryDefinition;
+}
+
+const { category } = Astro.props;
+const tools = getToolsByCategory(category.slug);
+const otherCategories = CATEGORIES.filter((item) => item.slug !== category.slug);
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolnest.pages.dev';
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', url: siteOrigin },
+  { name: category.name, url: `${siteOrigin}${category.href}` },
+]);
+---
+
+<BaseLayout
+  title={category.seoTitle}
+  description={category.seoDescription}
+  canonicalPath={category.href}
+  schemas={[breadcrumbSchema]}
+>
+  <section class="bg-emerald-studio relative overflow-hidden pt-10 pb-14 text-white sm:pt-14 sm:pb-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <Breadcrumbs
+        theme="dark"
+        items={[{ label: 'Home', href: '/' }, { label: category.name }]}
+      />
+
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold text-emerald-200 backdrop-blur-xs">
+            <span>{category.badgeText}</span>
+            <span class="text-white/30" aria-hidden="true">·</span>
+            <span>{category.accentLabel}</span>
+          </div>
+          <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            {category.name}
+          </h1>
+          <p class="mt-2.5 text-lg font-medium text-emerald-200">{category.tagline}</p>
+          <p class="mt-3 text-base leading-relaxed text-brand-100/90">{category.description}</p>
+        </div>
+
+        <div class="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md sm:min-w-80">
+          <p class="font-mono text-[11px] font-bold tracking-wider text-emerald-300 uppercase">
+            Built for
+          </p>
+          <ul class="mt-3 space-y-2 text-sm text-brand-50">
+            {category.useCases.map((useCase) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                <span>{useCase}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-xl font-extrabold tracking-tight text-gray-950 sm:text-2xl">
+        {category.name} Tools ({tools.length})
+      </h2>
+      <p class="text-xs text-gray-500">
+        Tools labeled <span class="font-bold text-brand-700">Live</span> run immediately in your browser.
+      </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {tools.map((tool) => (
+        <ToolCard tool={tool} />
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-[var(--color-border-hairline)] bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <h2 class="text-lg font-extrabold tracking-tight text-gray-950">Explore other ToolNest suites</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {otherCategories.map((item) => (
+          <a
+            href={item.href}
+            class="tool-card-shadow group flex items-center justify-between rounded-2xl border border-[var(--color-border-hairline)] bg-[var(--color-surface-canvas)] p-5 transition-all hover:border-brand-600 hover:bg-white"
+          >
+            <div>
+              <p class="text-xs font-bold text-brand-700">{item.badgeText}</p>
+              <h3 class="mt-1 text-base font-extrabold text-gray-950 group-hover:text-brand-700">{item.name}</h3>
+              <p class="mt-1 text-sm text-gray-600">{item.tagline}</p>
+            </div>
+            <span class="text-sm font-bold text-brand-700 transition-transform group-hover:translate-x-1" aria-hidden="true">
+              →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

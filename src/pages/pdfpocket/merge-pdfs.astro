@@ -1,0 +1,14 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { MergePdfsTool } from '@/components/tools/pdfpocket/MergePdfsTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('merge-pdfs');
+if (!tool) {
+  throw new Error('Missing merge-pdfs tool definition.');
+}
+---
+
+<ToolLayout tool={tool}>
+  <MergePdfsTool client:load />
+</ToolLayout>

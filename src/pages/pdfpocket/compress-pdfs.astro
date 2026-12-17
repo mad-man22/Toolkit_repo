@@ -1,0 +1,14 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { CompressPdfTool } from '@/components/tools/pdfpocket/CompressPdfTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('compress-pdfs');
+if (!tool) {
+  throw new Error('Missing compress-pdfs tool definition.');
+}
+---
+
+<ToolLayout tool={tool}>
+  <CompressPdfTool client:load />
+</ToolLayout>

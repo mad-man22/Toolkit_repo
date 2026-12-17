@@ -1,0 +1,38 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { SocialCanvasTool, type SocialPreset } from '@/components/tools/creatorkit/SocialCanvasTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('linkedin-banner-maker');
+if (!tool) {
+  throw new Error('Missing linkedin-banner-maker tool definition.');
+}
+
+const presets: SocialPreset[] = [
+  {
+    id: 'li-personal',
+    label: 'Personal Profile Banner (4:1)',
+    width: 1584,
+    height: 396,
+    safeZone: 'linkedin-personal',
+  },
+  {
+    id: 'li-company',
+    label: 'Company Page Cover',
+    width: 1128,
+    height: 191,
+    safeZone: 'none',
+  },
+];
+---
+
+<ToolLayout tool={tool}>
+  <SocialCanvasTool
+    client:load
+    presets={presets}
+    defaultFitMode="cover"
+    dropzoneTitle="Drop a background image for LinkedIn"
+    dropzoneSubtitle="Format 1584×396 personal headers or 1128×191 company covers with profile avatar overlap guides."
+    exportLabel="Download LinkedIn Banner"
+  />
+</ToolLayout>

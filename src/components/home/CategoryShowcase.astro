@@ -1,0 +1,124 @@
+---
+import { CATEGORIES, getToolsByCategory } from '@/data/tools';
+import ToolIcon from '@/components/shared/ToolIcon.astro';
+---
+
+<section id="categories" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <p class="text-xs font-bold tracking-wider text-brand-700 uppercase">Three Focused Suites</p>
+      <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl">
+        Organized by what you are shipping
+      </h2>
+    </div>
+    <p class="max-w-md text-sm text-gray-600">
+      Every suite brings specialized browser utilities together under one fast, cohesive interface.
+    </p>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-3">
+    {CATEGORIES.map((category, idx) => {
+      const categoryTools = getToolsByCategory(category.slug);
+      const liveCount = categoryTools.filter((t) => t.status === 'live').length;
+      return (
+        <section
+          aria-labelledby={`cat-heading-${category.slug}`}
+          class="tool-card-shadow group flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--color-border-hairline)] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-brand-600/60"
+        >
+          <div>
+            {/* Illustrated Suite Visual Header */}
+            <div class="relative overflow-hidden border-b border-gray-100 bg-emerald-studio px-6 py-5 text-white">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-emerald-200 backdrop-blur-xs">
+                  <span class="font-mono text-[10px]">0{idx + 1}</span>
+                  <span>{category.badgeText}</span>
+                </span>
+                <span class="rounded-full bg-emerald-400 px-2.5 py-0.5 font-mono text-[11px] font-bold text-brand-900">
+                  {liveCount}/{categoryTools.length} live
+                </span>
+              </div>
+
+              {/* Suite micro visual */}
+              <div class="mt-4 flex items-center justify-between gap-4">
+                <div>
+                  <h3 id={`cat-heading-${category.slug}`} class="text-2xl font-extrabold tracking-tight text-white">
+                    <a href={category.href} class="hover:text-emerald-200">
+                      {category.name}
+                    </a>
+                  </h3>
+                  <p class="mt-1 text-xs leading-relaxed text-brand-100/85">
+                    {category.tagline}
+                  </p>
+                </div>
+
+                {category.slug === 'formfit' && (
+                  <div class="shrink-0 rounded-xl border border-white/20 bg-white/10 px-2.5 py-2 text-center backdrop-blur-xs">
+                    <span class="block font-mono text-xs font-extrabold text-emerald-300">-84%</span>
+                    <span class="block text-[9px] text-brand-100/80">KB size</span>
+                  </div>
+                )}
+
+                {category.slug === 'creatorkit' && (
+                  <div class="shrink-0 rounded-xl border border-dashed border-emerald-300/80 bg-white/10 px-2.5 py-2 text-center backdrop-blur-xs">
+                    <span class="block font-mono text-xs font-extrabold text-white">16:9</span>
+                    <span class="block text-[9px] text-emerald-200">Safe zone</span>
+                  </div>
+                )}
+
+                {category.slug === 'pdfpocket' && (
+                  <div class="shrink-0 rounded-xl border border-white/20 bg-white/10 px-2.5 py-2 text-center backdrop-blur-xs">
+                    <span class="block font-mono text-xs font-extrabold text-emerald-300">7/7</span>
+                    <span class="block text-[9px] text-brand-100/80">PDF tools</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <ul class="space-y-1 px-5 py-4">
+              {categoryTools.map((tool) => (
+                <li class="flex items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-sm transition-colors hover:bg-[var(--color-surface-canvas)]">
+                  {tool.status === 'live' ? (
+                    <a
+                      href={tool.href}
+                      class="group/item flex min-w-0 flex-1 items-center gap-2.5 font-semibold text-gray-900 hover:text-brand-700"
+                    >
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 transition-colors group-hover/item:bg-brand-700 group-hover/item:text-white">
+                        <ToolIcon name={tool.iconName} class="h-3.5 w-3.5" />
+                      </span>
+                      <span class="truncate">{tool.name}</span>
+                    </a>
+                  ) : (
+                    <span class="flex min-w-0 flex-1 items-center gap-2.5 text-gray-500">
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-400">
+                        <ToolIcon name={tool.iconName} class="h-3.5 w-3.5" />
+                      </span>
+                      <span class="truncate">{tool.name}</span>
+                    </span>
+                  )}
+
+                  {tool.status === 'live' ? (
+                    <span class="shrink-0 rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">
+                      Live
+                    </span>
+                  ) : (
+                    <span class="shrink-0 text-[11px] font-medium text-gray-400">Soon</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="border-t border-gray-100 bg-[var(--color-surface-canvas)]/70 px-6 py-3.5">
+            <a
+              href={category.href}
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:text-brand-800 sm:text-sm"
+            >
+              <span>Explore {category.name} suite</span>
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { RotatePdfTool } from '@/components/tools/pdfpocket/RotatePdfTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('rotate-pdf-pages');
+if (!tool) {
+  throw new Error('Missing rotate-pdf-pages tool definition.');
+}
+---
+
+<ToolLayout tool={tool}>
+  <RotatePdfTool client:load />
+</ToolLayout>

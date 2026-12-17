@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="Contact ToolNest"
+  description="Get in touch with ToolNest to report a bug, suggest a tool, or share feedback."
+  canonicalPath="/contact"
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+
+    <h1 class="text-3xl font-extrabold tracking-tight text-gray-950 sm:text-4xl">
+      Contact ToolNest
+    </h1>
+    <p class="mt-3 text-base text-gray-600">
+      Found an edge case in a browser tool or want to prioritize a tool on the roadmap?
+    </p>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      <div class="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6">
+        <h2 class="text-base font-bold text-gray-950">Support &amp; Bug Reports</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-600">
+          Because ToolNest runs locally in your browser without user accounts or server logs, please include your browser version, OS, and approximate file dimensions when reporting an issue.
+        </p>
+        <p class="mt-4 text-sm font-semibold text-brand-700">
+          <a href="mailto:hello@toolnest.pages.dev" class="hover:underline">
+            hello@toolnest.pages.dev
+          </a>
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border-hairline)] bg-white p-6">
+        <h2 class="text-base font-bold text-gray-950">Partnerships &amp; Feedback</h2>
+        <p class="mt-2 text-sm leading-relaxed text-gray-600">
+          For general inquiries, accessibility feedback, or partnership questions, reach out via email and we will review your note.
+        </p>
+        <p class="mt-4 text-xs text-gray-500">
+          Note: Do not email sensitive personal documents or ID scans.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

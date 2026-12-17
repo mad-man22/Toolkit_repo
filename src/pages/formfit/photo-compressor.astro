@@ -1,0 +1,14 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { PhotoCompressorTool } from '@/components/tools/formfit/PhotoCompressorTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('photo-compressor');
+if (!tool) {
+  throw new Error('Missing photo-compressor tool definition.');
+}
+---
+
+<ToolLayout tool={tool}>
+  <PhotoCompressorTool client:load />
+</ToolLayout>

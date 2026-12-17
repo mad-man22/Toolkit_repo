@@ -1,0 +1,46 @@
+---
+export interface BreadcrumbLink {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  items: BreadcrumbLink[];
+  theme?: 'light' | 'dark';
+}
+
+const { items, theme = 'light' } = Astro.props;
+---
+
+<nav
+  aria-label="Breadcrumb"
+  class:list={[
+    'mb-5 flex flex-wrap items-center gap-1.5 text-xs font-medium',
+    theme === 'dark' ? 'text-brand-100/80' : 'text-gray-500',
+  ]}
+>
+  {items.map((item, idx) => (
+    <>
+      {idx > 0 && (
+        <span class={theme === 'dark' ? 'text-brand-200/40' : 'text-gray-300'} aria-hidden="true">
+          /
+        </span>
+      )}
+      {item.href ? (
+        <a
+          href={item.href}
+          class:list={[
+            'transition-colors',
+            theme === 'dark' ? 'hover:text-white' : 'hover:text-brand-700',
+          ]}
+        >
+          {item.label}
+        </a>
+      ) : (
+        <span class={theme === 'dark' ? 'font-semibold text-white' : 'text-gray-800'} aria-current="page">
+          {item.label}
+        </span>
+      )}
+    </>
+  ))}
+</nav>

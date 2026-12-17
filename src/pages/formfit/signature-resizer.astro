@@ -1,0 +1,14 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { SignatureResizerTool } from '@/components/tools/formfit/SignatureResizerTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('signature-resizer');
+if (!tool) {
+  throw new Error('Missing signature-resizer tool definition.');
+}
+---
+
+<ToolLayout tool={tool}>
+  <SignatureResizerTool client:load />
+</ToolLayout>

@@ -1,0 +1,28 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { SocialCanvasTool, type SocialPreset } from '@/components/tools/creatorkit/SocialCanvasTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('instagram-resizer');
+if (!tool) {
+  throw new Error('Missing instagram-resizer tool definition.');
+}
+
+const presets: SocialPreset[] = [
+  { id: 'ig-square', label: 'Square Post (1:1)', width: 1080, height: 1080, safeZone: 'none' },
+  { id: 'ig-portrait', label: 'Portrait Post (4:5)', width: 1080, height: 1350, safeZone: 'none' },
+  { id: 'ig-landscape', label: 'Landscape (1.91:1)', width: 1080, height: 566, safeZone: 'none' },
+  { id: 'ig-story', label: 'Story / Reel (9:16)', width: 1080, height: 1920, safeZone: 'instagram-story' },
+];
+---
+
+<ToolLayout tool={tool}>
+  <SocialCanvasTool
+    client:load
+    presets={presets}
+    defaultFitMode="contain-blur"
+    dropzoneTitle="Drop a photo for Instagram"
+    dropzoneSubtitle="Frame images cleanly into 1:1, 4:5, 1.91:1, or 9:16 Story formats with optional blurred borders."
+    exportLabel="Download Instagram Image"
+  />
+</ToolLayout>

@@ -1,0 +1,73 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import SEOHead from '@/components/layout/SEOHead.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SEOHead {...props} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-[var(--color-surface-canvas)] text-gray-900">
+    <!-- Top route navigation progress bar -->
+    <div
+      id="nav-progress-bar"
+      aria-hidden="true"
+      class="pointer-events-none fixed top-0 right-0 left-0 z-50 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-brand-600 via-emerald-400 to-brand-700 opacity-0 transition-transform duration-300"
+    ></div>
+
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main-content" class="animate-enter-up flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const bar = document.getElementById('nav-progress-bar');
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const anchor = target.closest('a[href]');
+        if (!anchor) return;
+        const href = anchor.getAttribute('href') || '';
+        if (
+          href.startsWith('/') &&
+          !href.startsWith('//') &&
+          !anchor.hasAttribute('download') &&
+          anchor.getAttribute('target') !== '_blank'
+        ) {
+          if (bar) {
+            bar.style.opacity = '1';
+            bar.style.transform = 'scaleX(0.78)';
+          }
+        }
+      });
+      window.addEventListener('pageshow', () => {
+        if (bar) {
+          bar.style.opacity = '0';
+          bar.style.transform = 'scaleX(0)';
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { PdfToImagesTool } from '@/components/tools/pdfpocket/PdfToImagesTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('pdf-to-images');
+if (!tool) {
+  throw new Error('Missing pdf-to-images tool definition.');
+}
+---
+
+<ToolLayout tool={tool}>
+  <PdfToImagesTool client:load />
+</ToolLayout>

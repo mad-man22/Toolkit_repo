@@ -1,0 +1,14 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { ImageConverterTool } from '@/components/tools/formfit/ImageConverterTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('image-format-converter');
+if (!tool) {
+  throw new Error('Missing image-format-converter tool definition.');
+}
+---
+
+<ToolLayout tool={tool}>
+  <ImageConverterTool client:load />
+</ToolLayout>

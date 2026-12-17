@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { SocialCanvasTool, type SocialPreset } from '@/components/tools/creatorkit/SocialCanvasTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('youtube-banner-resizer');
+if (!tool) {
+  throw new Error('Missing youtube-banner-resizer tool definition.');
+}
+
+const presets: SocialPreset[] = [
+  {
+    id: 'yt-banner',
+    label: 'YouTube Channel Art (16:9)',
+    width: 2560,
+    height: 1440,
+    safeZone: 'youtube-banner',
+  },
+];
+---
+
+<ToolLayout tool={tool}>
+  <SocialCanvasTool
+    client:load
+    presets={presets}
+    defaultFitMode="contain-blur"
+    dropzoneTitle="Drop your YouTube banner artwork"
+    dropzoneSubtitle="Scale and align channel art to 2560×1440 with desktop and mobile safe-area guides."
+    exportLabel="Download YouTube Banner"
+  />
+</ToolLayout>

@@ -1,0 +1,33 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { SocialCanvasTool, type SocialPreset } from '@/components/tools/creatorkit/SocialCanvasTool';
+import { getToolById } from '@/data/tools';
+
+const tool = getToolById('youtube-thumbnail-maker');
+if (!tool) {
+  throw new Error('Missing youtube-thumbnail-maker tool definition.');
+}
+
+const presets: SocialPreset[] = [
+  {
+    id: 'yt-thumbnail',
+    label: 'YouTube HD Thumbnail (16:9)',
+    width: 1280,
+    height: 720,
+    safeZone: 'youtube-thumbnail',
+  },
+];
+---
+
+<ToolLayout tool={tool}>
+  <SocialCanvasTool
+    client:load
+    presets={presets}
+    defaultFitMode="cover"
+    defaultMaxSizeKB={2000}
+    enableTextOverlay={true}
+    dropzoneTitle="Drop an image for your YouTube thumbnail"
+    dropzoneSubtitle="Exports crisp 1280×720 HD thumbnails under YouTube's 2 MB limit, with optional headline text."
+    exportLabel="Download Thumbnail"
+  />
+</ToolLayout>
