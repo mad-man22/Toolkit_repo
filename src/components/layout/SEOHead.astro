@@ -19,7 +19,7 @@ const {
   schemas = [],
 } = Astro.props;
 
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolkit-repo.keertan004.workers.dev';
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolkit.toolnests.workers.dev';
 const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
 const canonicalUrl = `${siteOrigin}${normalizedPath}`;
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;

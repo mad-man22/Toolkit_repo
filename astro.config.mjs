@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://toolkit-repo.keertan004.workers.dev',
+  site: 'https://toolkit.toolnests.workers.dev',
   output: 'static',
   integrations: [
     react(),

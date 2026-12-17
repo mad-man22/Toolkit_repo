@@ -15,7 +15,7 @@ import {
 } from '@/data/tools';
 import { buildWebSiteSchema } from '@/lib/seo/structuredData';
 
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolkit-repo.keertan004.workers.dev';
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolkit.toolnests.workers.dev';
 const popularTools = getPopularTools().slice(0, 8);
 const recentTools = getRecentlyAddedTools().slice(0, 4);
 const liveCount = getLiveToolCount();
