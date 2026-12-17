@@ -20,7 +20,7 @@ const relatedTools = (tool.relatedToolIds ?? [])
   .map((id) => getToolById(id))
   .filter((item): item is ToolDefinition => Boolean(item));
 
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolnest.pages.dev';
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolkit-repo.keertan004.workers.dev';
 const canonicalUrl = `${siteOrigin}${tool.href}`;
 
 const schemas: Record<string, unknown>[] = [

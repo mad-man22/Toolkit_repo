@@ -14,7 +14,7 @@ const { category } = Astro.props;
 const tools = getToolsByCategory(category.slug);
 const otherCategories = CATEGORIES.filter((item) => item.slug !== category.slug);
 
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolnest.pages.dev';
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://toolkit-repo.keertan004.workers.dev';
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: 'Home', url: siteOrigin },
   { name: category.name, url: `${siteOrigin}${category.href}` },
